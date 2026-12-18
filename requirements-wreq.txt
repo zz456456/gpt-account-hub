@@ -1,0 +1,3 @@
+-r requirements.txt
+wreq>=0.13.0,<0.14
+requests>=2.31.0

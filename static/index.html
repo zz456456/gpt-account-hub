@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>账号管理台 · ChatGPT</title>
+  <link rel="icon" href="/static/brand.svg">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-moon"><path d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/></g>
+    <g id="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+    <g id="i-book"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></g>
+    <g id="i-import"><path d="M12 3v12m-5-5 5 5 5-5M3 14v5q0 2 2 2h14q2 0 2-2v-5"/></g>
+    <g id="i-upload"><path d="M12 16V3M7 8l5-5 5 5M3 14v5q0 2 2 2h14q2 0 2-2v-5"/></g>
+    <g id="i-activity"><path d="M2 12h5l3-9 4 18 3-9h5"/></g>
+    <g id="i-users"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M16 4a4 4 0 0 1 0 8m2 3a5 5 0 0 1 4 5v1"/></g>
+    <g id="i-settings"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></g>
+    <g id="i-refresh"><path d="M20 10a8.2 8.2 0 0 0-14-4L3 9m0-6v6h6m-5 5a8.2 8.2 0 0 0 14 4l3-3m0 6v-6h-6"/></g>
+    <g id="i-key"><path d="M10 10a6 6 0 1 1 4 4L7 21H3v-4Z"/><circle cx="16" cy="8" r="1"/></g>
+    <g id="i-close"><path d="m6 6 12 12m0-12L6 18"/></g>
+    <g id="i-copy"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8q0 2 2 2"/></g>
+    <g id="i-check"><path d="m4 12 5 5L20 6"/></g>
+    <g id="i-eye"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></g>
+    <g id="i-hidden"><path d="m3 3 18 18M9 5q7-2 13 7l-3 4m-3 2Q8 22 2 12q1-3 4-5m4 3a3 3 0 0 0 4 4"/></g>
+    <g id="i-log"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 12h8m-8 4h6"/></g>
+    <g id="i-info"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v-.1"/></g>
+    <g id="i-lock"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V8a5 5 0 0 1 10 0v2m-5 4v3"/></g>
+    <g id="i-plus"><path d="M12 4v16M4 12h16"/></g>
+    <g id="i-mail"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></g>
+    <g id="i-trash"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></g>
+    <g id="i-clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+    <g id="i-shield"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8 12 3 3 5-6"/></g>
+    <g id="i-alert"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.2"/></g>
+    <g id="i-phone"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 5h4m-3 14h2"/></g>
+    <g id="i-message"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4q-2 0-2-2V7q0-3 3-3Z"/><path d="M7 11h.1m4.4 0h.1m4.4 0h.1"/></g>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="container between">
+    <h1><img src="/static/brand.svg" alt="">账号管理台</h1>
+    <div class="utilities">
+      <span id="connection" role="status">连接中</span>
+      <button id="help" class="quiet"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg>使用说明</button>
+      <button id="theme" class="quiet square" title="切换深色模式" aria-label="切换深色模式"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <section class="health-strip panel" aria-label="账号存活概览">
+    <div class="metric total"><div><span>账号总数</span><strong id="total-count">–</strong></div></div>
+    <div class="metric healthy"><span class="metric-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-shield"/></svg></span><div><span>存活账号</span><strong id="valid-count">–</strong></div></div>
+    <div class="metric expired"><span class="metric-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-alert"/></svg></span><div><span>Token 失效</span><strong id="invalid-count">–</strong></div></div>
+    <div class="metric unknown"><span class="metric-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-clock"/></svg></span><div><span>未检查 / 待确认</span><strong id="unknown-count">–</strong></div></div>
+  </section>
+  <button id="overview-toggle" aria-controls="account-settings" aria-expanded="true">
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-settings"/></svg>
+    账号导入与定时检查
+    <span id="overview-summary"></span>
+    <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="overview" id="account-settings">
+    <section class="panel import-panel">
+      <div class="between">
+        <h2 id="import-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-import"/></svg>账号导入</h2>
+        <span class="hint">每行一个账号</span>
+      </div>
+      <textarea id="import-text" aria-labelledby="import-label" aria-describedby="format" rows="3" spellcheck="false" autocomplete="off" placeholder="在此粘贴账号信息，支持多行导入"></textarea>
+      <div class="between import-footer">
+        <span id="format"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-info"/></svg>支持分隔符：----、---、--、|</span><code>邮箱----密码----2FA密钥</code></span>
+        <button class="primary" id="import"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg>导入账号</button>
+      </div>
+    </section>
+    <section class="panel" id="token-monitor-panel" aria-labelledby="token-monitor-title">
+      <div class="between">
+        <h2 id="token-monitor-title"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-activity"/></svg>定时检查 Token</h2>
+        <label class="monitor-switch"><span id="monitor-label">定时检查</span><input id="token-monitor-enabled" form="token-monitor-form" type="checkbox" role="switch" aria-label="开启定时检查"></label>
+      </div>
+      <form id="token-monitor-form">
+        <label for="token-monitor-interval">每 <input id="token-monitor-interval" type="number" min="1" max="1440" step="1" value="30" required> 分钟检查一次</label>
+        <button id="save-token-monitor" type="submit">保存设置</button>
+      </form>
+      <p id="token-monitor-status" class="hint" role="status">正在读取设置…</p>
+      <p id="token-monitor-error" class="error" role="alert"></p>
+      <dl id="queue" aria-label="任务概览">
+        <div><dt>当前任务</dt><dd id="outstanding">–</dd></div>
+        <div><dt>并发数</dt><dd id="workers">–</dd></div>
+        <div><dt>队列上限</dt><dd id="limit">–</dd></div>
+      </dl>
+    </section>
+  </div>
+  <section class="panel list-panel">
+    <div class="between list-header">
+      <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-users"/></svg>账号列表<span id="count">0</span><span id="selected-count">已选 0 个</span></h2>
+      <div class="list-tools">
+        <button class="quiet" id="network" aria-controls="proxy-settings" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-settings"/></svg>代理设置</button>
+        <button class="quiet" id="refresh" aria-label="刷新" title="刷新"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-refresh"/></svg><span>刷新</span></button>
+      </div>
+    </div>
+    <div id="proxy-settings" hidden>
+      <label class="proxy-label">本次代理<input id="proxy" placeholder="留空使用账号代理或代理池，无代理则直连" autocomplete="off"></label>
+      <label><input id="direct" type="checkbox">本次强制直连</label>
+    </div>
+    <div class="actions">
+      <button id="reset" class="tinted"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-key"/></svg>批量修改 2FA</button>
+      <button id="liveness-selected" class="tinted" disabled>批量查活</button>
+      <button id="subscription-selected" class="tinted" disabled>批量查套餐</button>
+      <button id="oauth-selected" class="tinted" disabled>批量 OAuth 授权</button>
+      <button id="copy-login-credentials" disabled title="按邮箱----密码---2FA密钥格式复制，每个账号一行"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"/></svg>复制登录凭据</button>
+      <label class="oauth-format-label" for="oauth-export-format">导出格式<select id="oauth-export-format"><option value="sub2api">Sub2API</option><option value="cpa">CPA</option></select></label>
+      <label id="oauth-include-proxy-option" class="oauth-proxy-label"><input id="oauth-include-proxy" type="checkbox" checked>包含代理</label>
+      <button id="export-oauth" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-upload"/></svg>导出 OAuth 凭证</button>
+      <button id="delete" class="danger" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-trash"/></svg>删除选中账号</button>
+    </div>
+    <div class="account-table-wrap">
+      <table class="account-table">
+        <thead><tr>
+          <th class="select-col"><input id="select-all" type="checkbox" aria-label="全选"></th>
+          <th class="email-col">账号</th>
+          <th class="liveness-col">存活状态</th>
+          <th class="password-col">密码</th>
+          <th class="twofa-col">2FA</th>
+          <th class="subscription-col">套餐与额度</th>
+          <th class="operations-col">操作</th>
+        </tr></thead>
+        <tbody id="accounts"></tbody>
+      </table>
+      <div id="empty">
+        <img src="/static/empty.svg" alt="">
+        <h3>暂无账号</h3>
+        <p>导入账号后，可在这里查看存活状态、套餐和安全设置。</p>
+      </div>
+    </div>
+  </section>
+  <p class="footnote"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-lock"/></svg>修改 2FA 并保存新密钥后，会自动退出全部设备。请及时复制并妥善保管新凭证。</p>
+</main>
+<div id="notice" role="status" aria-live="polite"></div>
+
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="between">
+    <h2 id="guide-title"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg>使用说明</h2>
+    <button id="close-guide" class="quiet square" aria-label="关闭"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+  </div>
+  <h3>导入 ChatGPT 账号</h3>
+  <p>每行填写一个账号，依次为邮箱、密码和当前 2FA 密钥，支持 ----、---、-- 或 | 分隔。同一行使用相同分隔符，多行可混用不同格式。相同邮箱会更新已有凭证。</p>
+  <p><code>user@example.com----密码----2FA密钥</code><br>
+  <code>user@example.com---密码---2FA密钥</code><br>
+  <code>user@example.com--密码--2FA密钥</code><br>
+  <code>user@example.com|密码|2FA密钥</code></p>
+  <h3>查活与查套餐</h3>
+  <p>存活状态反映最近一次 Token 检查的结果。Token 失效不代表账号被封禁。点击「存活状态」旁的刷新按钮可验证已保存的 Token；没有 Token 或 Token 失效时，会使用密码和当前 2FA 登录并保存新 Token。点击「套餐」列的「查套餐」查询当前订阅，展开额度可查看剩余比例和刷新时间。勾选账号可批量查询，查询使用当前代理设置，额外邮箱验证在账号行提交。网络异常时保留原 Token，并提示重试。</p>
+  <h3>修改与恢复</h3>
+  <p>修改时会先关闭旧 2FA，再绑定新密钥。新密钥保存后会自动退出全部设备，包括本次登录。如果账号显示「待恢复」，可点击该行的「恢复」。退出设备失败可单独点击「重试退出设备」，无需再次修改密钥。需要指定代理时，请展开「代理设置」。</p>
+  <h3>定时检查 Token</h3>
+  <p>在「定时检查 Token」中开启开关，设置间隔后保存（1–1440 分钟）。检查失败会再重试两次，共最多三次；确认 Token 失效后自动使用密码和当前 2FA 查活，保存并验证新 Token。自动查活失败才归类到「Token 失效」，仅网络异常则显示「未确认」。需要邮箱验证码时在页面继续提交。设置重启后保留，没有 Token 的账号需先手动查活。</p>
+  <h3>停止任务</h3>
+  <p>账号任务排队、执行或等待验证码时，可点击该账号下方的「停止任务」。排队任务会取消，正在发送的请求会等待返回或超时后停止后续步骤。停止期间账号保持占用，结束后可重新操作；已保存的凭证和 2FA 恢复材料会保留。已经提交的远端修改无法撤回，邮箱换绑结果未确认时仍需「核对换绑」。</p>
+  <h3>妥善保管凭证</h3>
+  <p>修改完成后请复制并保存新凭证。凭证含敏感信息，请勿分享。复制密码或密钥后请注意清理剪贴板。</p>
+  <h3>每个账号的代理</h3>
+  <p>点击账号行的「设置代理」可单独保存 HTTP / SOCKS 代理，留空保存则使用代理池（未配置时直连）。任务默认使用各自的代理；上方「本次代理」可临时覆盖，勾选「本次强制直连」优先级最高。排队或执行期间不能修改代理。</p>
+  <h3>OAuth 协议授权与导出</h3>
+  <p>点击账号邮箱下方的「OAuth 授权」，或勾选账号后点击「批量 OAuth 授权」。后台使用已保存的邮箱、密码和当前 2FA 密钥完成登录、工作区授权与凭证获取。需要邮箱验证码时，点击「输入邮箱验证码」。需要手机号验证时，点击「输入手机号」填写含 + 和国家区号的国际手机号，收到短信后点击「输入短信验证码」继续授权；等待输入期间可取消授权。任务使用当前代理设置。授权成功后选择 Sub2API 或 CPA 格式导出；CPA 多账号会打包为 ZIP，解压后上传 JSON 认证文件。</p>
+  <p>Sub2API 导出可通过「包含代理」选择是否附带账号已保存的代理，默认勾选。勾选时导出代理地址、端口和认证信息并自动关联账号，相同代理只导出一份；取消勾选后不导出代理或代理关联。支持 HTTP、HTTPS、SOCKS5 / SOCKS5H。</p>
+  <h3>换绑邮箱</h3>
+  <p>点击账号行的「换绑邮箱」，输入未关联其他 OpenAI 账号的新邮箱。验证密码和当前 2FA 后，输入新邮箱收到的验证码，确认成功后列表自动更新。密码、2FA 密钥和代理会保留，成功后 OpenAI 会退出全部设备。组织或 SSO 账号需联系管理员。若显示「核对换绑」，请先核对新邮箱登录。</p>
+  <h3>删除账号</h3>
+  <p>点击账号行的「删除」，或勾选后点击「删除选中账号」。确认后永久移除本地凭证、待恢复密钥和日志，请先备份凭证。此操作不会注销 ChatGPT 账号。正在排队或执行的账号需等待任务结束后再删除。</p>
+</dialog>
+<dialog id="email-dialog" aria-labelledby="email-title">
+  <form id="email-form">
+    <div class="between"><h2 id="email-title">换绑邮箱</h2><button id="close-email" type="button" class="quiet square" aria-label="关闭"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+    <p id="email-current" class="hint"></p>
+    <label for="new-email">新邮箱地址</label>
+    <input id="new-email" type="email" required maxlength="254" autocomplete="off" placeholder="请输入新邮箱地址" aria-describedby="email-hint email-error">
+    <p id="email-hint" class="hint">请使用未关联其他 OpenAI 账号、且能接收验证码的邮箱。密码和 2FA 密钥会保留；成功后会退出全部设备。任务使用当前代理设置。</p>
+    <p id="email-error" class="error" role="alert"></p>
+    <div class="proxy-dialog-actions"><button id="cancel-email-dialog" type="button">取消</button><button id="submit-email" type="submit" class="primary">发送验证码</button></div>
+  </form>
+</dialog>
+<dialog id="phone-dialog" aria-labelledby="phone-title" aria-describedby="phone-account phone-hint">
+  <form id="phone-form" novalidate>
+    <div class="verify-header">
+      <span class="verify-icon" id="verification-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg></span>
+      <div><h2 id="phone-title">绑定手机号</h2><p id="phone-account"></p></div>
+      <button id="close-phone" type="button" class="quiet square" aria-label="关闭"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+    </div>
+    <ol id="phone-steps" aria-label="手机验证进度">
+      <li><span>1</span>填写手机号</li>
+      <li><span>2</span>短信验证</li>
+    </ol>
+    <div class="verification-field">
+      <label id="phone-input-label" for="phone-input">国际手机号</label>
+      <div class="verification-input">
+        <input id="phone-input" type="tel" required autocomplete="tel" aria-describedby="phone-hint phone-error">
+        <div class="digit-boxes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <p id="phone-hint" class="hint"></p>
+      <p id="phone-error" class="error" role="alert"></p>
+    </div>
+    <div class="verify-actions">
+      <button id="later-phone" type="button">稍后填写</button>
+      <button id="submit-phone" type="submit" class="primary">发送短信验证码</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="account-proxy-dialog" aria-labelledby="account-proxy-title">
+  <form id="account-proxy-form">
+    <div class="between"><h2 id="account-proxy-title">账号代理设置</h2><button id="close-account-proxy" type="button" class="quiet square" aria-label="关闭"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+    <p id="account-proxy-email"></p>
+    <label for="account-proxy">代理地址</label>
+    <input id="account-proxy" type="text" placeholder="http://127.0.0.1:7890" autocomplete="off" spellcheck="false" aria-describedby="account-proxy-hint account-proxy-error">
+    <p id="account-proxy-hint" class="hint">支持 HTTP、HTTPS、SOCKS4 / SOCKS5，也可填写 主机:端口:用户名:密码（默认 HTTP）。留空使用代理池，未配置代理池则直连。测试与任务使用相同上游线路，测试不会保存设置。</p>
+    <p id="account-proxy-error" class="error" role="alert"></p>
+    <p id="account-proxy-test-result" class="hint" role="status" aria-live="polite"></p>
+    <div class="proxy-dialog-actions"><button id="test-account-proxy" type="button">测试代理</button><button id="clear-account-proxy" type="button">清空</button><button id="save-account-proxy" type="submit" class="primary">保存代理</button></div>
+  </form>
+</dialog>
+<dialog id="details" aria-labelledby="detail-title">
+  <div class="between"><h2 id="detail-title">账号详情</h2><button id="close-detail" class="quiet square" aria-label="关闭"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+  <pre id="detail-body"></pre>
+  <div id="totp-display" hidden>
+    <div id="totp-value" aria-label="当前验证码"></div>
+    <button id="copy-totp" class="primary" type="button">复制验证码</button>
+    <span id="totp-copy-status" role="status" aria-live="polite"></span>
+    <p id="totp-countdown" aria-live="polite"></p>
+    <p class="hint">验证码到期后自动刷新</p>
+  </div>
+</dialog>
+</body>
+</html>

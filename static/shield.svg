@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" fill="none">
+  <defs>
+    <linearGradient id="glass" x1=".2" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff"/><stop offset=".42" stop-color="#c6ddff"/><stop offset=".8" stop-color="#effaff"/><stop offset="1" stop-color="#97bbff"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#b3d2ff"/><stop offset=".5" stop-color="#edf5ff"/><stop offset=".55" stop-color="#9ebeff"/><stop offset="1" stop-color="#6c97fa"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".15" y2="1">
+      <stop stop-color="#f8ffff"/><stop offset=".18" stop-color="#86aeff"/><stop offset=".28" stop-color="#d3ecff"/><stop offset=".7" stop-color="#6c96fa"/><stop offset=".96" stop-color="#2448d9"/><stop offset="1" stop-color="#80b6ff"/>
+    </linearGradient>
+    <linearGradient id="blue" x1=".1" y1="0" x2=".75" y2=".9">
+      <stop stop-color="#9cceff"/><stop offset=".33" stop-color="#5d95ff"/><stop offset=".65" stop-color="#386dfb"/><stop offset="1" stop-color="#2641da"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" x2=".6" y2="1">
+      <stop stop-color="#fcffff"/><stop offset=".55" stop-color="#accaff"/><stop offset="1" stop-color="#6ba4ff"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#3e64fb" stop-opacity=".5"/><stop offset="1" stop-color="#416cff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-60%" y="-150%" width="220%" height="400%"><feGaussianBlur stdDeviation="5"/></filter>
+    <pattern id="grid" width="60" height="30" patternUnits="userSpaceOnUse">
+      <path d="M0 0 60 30M60 0 0 30" stroke="#83a6fa" stroke-width=".7" opacity=".42"/>
+    </pattern>
+    <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="mask"><ellipse cx="140" cy="185" rx="150" ry="123" fill="url(#fade)"/></mask>
+    <path id="base" d="M37 177Q29 173 37 169L124 129Q135 124 146 129L232 169Q240 173 232 177L146 218Q135 223 124 218Z"/>
+    <path id="face" d="M121 28Q126 26 131 30Q152 47 178 54Q185 56 185 64V91Q185 137 131 165Q125 168 120 164Q70 129 70 82V57Q70 49 78 48Q101 44 121 28Z"/>
+    <path id="tick" d="m101 91 17 18 37-36"/>
+    <g id="cube">
+      <path d="m0 0 11-6L22 0 11 6Z" fill="#eef5ff"/>
+      <path d="m0 0 11 6v13L0 13Z" fill="#bbd6ff"/>
+      <path d="M22 0 11 6v13l11-6Z" fill="#89afff"/>
+    </g>
+    <path id="star" d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9" fill="#fff"/>
+  </defs>
+  <path fill="url(#grid)" mask="url(#mask)" d="M0 0h260v260H0z"/>
+  <ellipse cx="142" cy="197" rx="122" ry="58" fill="url(#glow)" opacity=".55"/>
+  <use href="#base" y="20" fill="#a8c4ff" fill-opacity=".25" stroke="#fff" stroke-opacity=".85"/>
+  <path d="M33 173v9q0 3 4 5l87 41q11 5 22 0l86-41q4-2 4-5v-9" fill="url(#edge)" stroke="#eff7ff"/>
+  <use href="#base" fill="url(#glass)" fill-opacity=".96" stroke="white" stroke-width="2"/>
+  <use href="#base" transform="translate(24 31) scale(.82)" stroke="white" stroke-width="1.5" fill="#7eacff" fill-opacity=".17"/>
+  <ellipse cx="139" cy="173" rx="69" ry="22" fill="url(#glow)"/>
+  <ellipse cx="136" cy="174" rx="30" ry="5" fill="#4466fa" opacity=".5" filter="url(#blur)"/>
+  <use href="#face" x="13" y="-4" fill="url(#rim)" stroke="#eef6ff" stroke-width="1.6"/>
+  <path d="m125 28 12-4 29 21 26 8-10 5-30-6Z" fill="#badbff"/>
+  <path d="m125 166 14-4Q198 133 198 87V59L184 64Z" fill="url(#rim)"/>
+  <use href="#face" fill="url(#glass)" stroke="#fff" stroke-width="2"/>
+  <use href="#face" transform="translate(13.5 10) scale(.895)" fill="url(#blue)" stroke="url(#light)" stroke-width="2.5"/>
+  <path d="M126 36Q106 51 78 55v28q0 40 48 74Z" fill="#b6e4ff" opacity=".21"/>
+  <path d="M78 84V58q0-3 4-3 20-3 44-19 21 17 48 24" stroke="#e0f5ff" stroke-linecap="round" opacity=".85" stroke-width="1.5"/>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="12">
+    <use href="#tick" y="6" stroke="#1e43c8" filter="url(#blur)"/>
+    <use href="#tick" x="2" y="3" stroke="#abcaff"/>
+    <use href="#tick" stroke="white"/>
+  </g>
+  <use href="#cube" transform="translate(27 115) scale(.85)"/>
+  <use href="#cube" transform="translate(209 130) scale(1.2)"/>
+  <use href="#cube" transform="translate(199 31) scale(.6)"/>
+  <use href="#star" x="48" y="69"/><use href="#star" x="223" y="85"/>
+  <use href="#star" transform="translate(78 30) scale(.6)"/>
+  <circle cx="63" cy="146" r="2.8" fill="white"/><circle cx="207" cy="102" r="2.5" fill="#83b1ff"/>
+  <circle cx="47" cy="42" r="2.3" fill="#accaff"/>
+</svg>

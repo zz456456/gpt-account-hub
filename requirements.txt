@@ -1,0 +1,6 @@
+curl_cffi>=0.15.0
+pyotp>=2.9.0
+Flask>=3.0.0
+python-dotenv>=1.0.0
+PySocks>=1.7.1
+tzdata>=2025.1; sys_platform == "win32"
